@@ -6,6 +6,8 @@ Dashboard de monitoreo industrial en tiempo real para una línea de producción 
 
 Combina **React** en el frontend con una **API en Node.js/Express** que simula los sensores de la planta.
 
+**[Ver la demo](https://monitor-dashboard-app-mu.vercel.app)**
+
 ## Funcionalidades
 
 - **4 sensores**: temperatura (°C), humedad (%), presión (bar) y consumo eléctrico (kW)
@@ -88,3 +90,7 @@ Sin backend, la aplicación arranca en modo demo.
 [GitHub](https://github.com/hankcas)
 
 Desarrollado con apoyo de Claude (Anthropic) como asistente de programación.
+
+## Licencia
+
+[MIT](LICENSE)
