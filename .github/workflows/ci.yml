@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  backend:
+    name: API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      # Falla si hay dependencias con vulnerabilidades altas o críticas
+      - run: npm audit --omit=dev --audit-level=high
+      # Enciende la API y comprueba que responde
+      - name: Probar la API
+        run: |
+          PORT=3000 node server.js &
+          for i in $(seq 1 20); do curl -sf localhost:3000/api/health && break; sleep 0.5; done
+          curl -sf localhost:3000/api/health
+          curl -sf "localhost:3000/api/status?limit=5" > /dev/null
+          curl -sf -X POST -H "content-type: application/json" -d '{"running":false}' localhost:3000/api/system

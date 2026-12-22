@@ -1,5 +1,7 @@
 # Monitor Dashboard
 
+[![CI](https://github.com/hankcas/monitor-dashboard-app/actions/workflows/ci.yml/badge.svg)](https://github.com/hankcas/monitor-dashboard-app/actions/workflows/ci.yml)
+
 Dashboard de monitoreo industrial en tiempo real para una línea de producción simulada. Muestra cuatro variables de proceso con sus umbrales de operación, la tendencia de cada una, el estado del sistema y un registro de alarmas.
 
 Combina **React** en el frontend con una **API en Node.js/Express** que simula los sensores de la planta.
